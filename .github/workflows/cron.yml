@@ -29,13 +29,13 @@ jobs:
       matrixLinux: ${{ steps.set-matrix.outputs.matrixLinux }}
       matrixBSD: ${{ steps.set-matrix.outputs.matrixBSD }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Checkout CCI
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           repository: conan-io/conan-center-index
           path: CCI
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           activate-environment: true
       - run: uv sync --locked --no-dev
@@ -68,14 +68,14 @@ jobs:
     - uses: qoomon/actions--context@v5.0.1
       id: context
     - name: Checkout CCI
-      uses: actions/checkout@v7
+      uses: actions/checkout@v7.0.1
       with:
         repository: ${{ matrix.repo }}
         ref: ${{ matrix.ref }}
         path: CCI
     - name: run
       id: test
-      uses: vmactions/freebsd-vm@v1
+      uses: vmactions/freebsd-vm@v1.6.2
       with:
         envs: 'CONAN_MAKE_PROGRAM CC CXX CONAN_SYSREQUIRES_MODE'
         usesh: true
@@ -97,7 +97,7 @@ jobs:
             code=0
           fi
           exit "$code"
-    - uses: actions/upload-artifact@v7
+    - uses: actions/upload-artifact@v7.0.2
       if: ${{ always() }}
       with:
         name: my-artifact-${{ github.job }}-${{ strategy.job-index }}
@@ -146,12 +146,12 @@ jobs:
           echo "PATH=$PATH" >> "$GITHUB_OUTPUT"
 
       - name: Checkout CCI
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           repository: ${{ matrix.repo }}
           ref: ${{ matrix.ref }}
           path: CCI
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.14.0"
           no-project: true
@@ -185,7 +185,7 @@ jobs:
           fi
           exit "$code"
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         if: ${{ always() }}
         with:
           name: my-artifact-${{ github.job }}-${{ strategy.job-index }}
@@ -204,7 +204,7 @@ jobs:
     - uses: qoomon/actions--context@v5.0.1
       id: context
     - name: Checkout CCI
-      uses: actions/checkout@v7
+      uses: actions/checkout@v7.0.1
       with:
         repository: ${{ matrix.repo }}
         ref: ${{ matrix.ref }}
@@ -239,7 +239,7 @@ jobs:
             code=0
           fi
           exit "$code"
-    - uses: actions/upload-artifact@v7
+    - uses: actions/upload-artifact@v7.0.2
       if: ${{ always() }}
       with:
         name: my-artifact-${{ github.job }}-${{ strategy.job-index }}
@@ -251,13 +251,13 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           activate-environment: true
       - run: uv sync --locked --no-dev
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: my-artifact-*
           merge-multiple: true
@@ -271,14 +271,14 @@ jobs:
           ls -al pages
 
       - name: Setup Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v6.0.0
       - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
+        uses: actions/jekyll-build-pages@v1.0.13
         with:
           source: ./pages
           destination: ./_site
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v5.0.1
 
   # Deployment job
   deploy:
@@ -298,4 +298,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v5.0.1
